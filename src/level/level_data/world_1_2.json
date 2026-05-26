@@ -1,0 +1,101 @@
+{
+  "id": "1-2",
+  "name": "World 1-2",
+  "theme": "underground",
+  "width": 224,
+  "height": 15,
+  "time_limit": 400,
+  "background_color": [
+    0,
+    0,
+    0
+  ],
+  "music_track": "underground",
+  "tile_map": [
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "                                                                                                                                                                                                                                ",
+    "                                                                                                                                                                                                                                ",
+    "                                                                                                                                                                                                                                ",
+    "                                                                                                                                                                                                                                ",
+    "                    BBBBBB                                                                                                                                                                                                      ",
+    "                                                                                                                                                                                                                                ",
+    "                                   BB                                                                                                                                                                                           ",
+    "                                                                                                                                                                                                                                ",
+    "                                                  BBB                                                                                                                                                                           ",
+    "                                                                                                                                                                                                                                ",
+    "                                                                                                                                                                                                                                ",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+  ],
+  "tile_legend": {
+    " ": "air",
+    "G": "ground",
+    "B": "brick",
+    "?": "question_block",
+    "U": "used_block",
+    "H": "hard_block",
+    "P": "pipe_top_left",
+    "p": "pipe_top_right",
+    "I": "pipe_body_left",
+    "i": "pipe_body_right",
+    "F": "flagpole",
+    "f": "flagpole_top"
+  },
+  "blocks": [
+    {
+      "x": 22,
+      "y": 6,
+      "content": "coin"
+    },
+    {
+      "x": 23,
+      "y": 6,
+      "content": "super_mushroom"
+    }
+  ],
+  "enemies": [
+    {
+      "type": "goomba",
+      "x": 30,
+      "y": 12
+    },
+    {
+      "type": "goomba",
+      "x": 55,
+      "y": 12
+    },
+    {
+      "type": "koopa_troopa",
+      "x": 70,
+      "y": 12
+    }
+  ],
+  "pipes": [
+    {
+      "x": 10,
+      "y": 11,
+      "height": 2,
+      "warp_to": null
+    },
+    {
+      "x": 80,
+      "y": 11,
+      "height": 2,
+      "warp_to": null
+    },
+    {
+      "x": 200,
+      "y": 11,
+      "height": 2,
+      "warp_to": "1-3"
+    }
+  ],
+  "platforms": [],
+  "checkpoint_x": 50,
+  "flagpole_x": 210,
+  "player_spawn": {
+    "x": 3,
+    "y": 12
+  }
+}

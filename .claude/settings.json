@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bash .specify/extensions/git/scripts/bash/initialize-repo.sh)",
+      "Bash(.specify/extensions/git/scripts/bash/create-new-feature.sh --json --short-name \"super-mario-recreation\" \"Recreate the first three levels of the original Super Mario game, including the movement, state transitions, enemy design, and level design.\")",
+      "Bash(cd /d/CC/\\\\!spec-mario-2/spec-mario && mkdir -p specs/001-super-mario-recreation/checklists)",
+      "Bash(bash .specify/scripts/bash/setup-plan.sh --json)",
+      "Bash(bash .specify/scripts/bash/setup-tasks.sh --json)",
+      "Bash(bash .specify/scripts/bash/check-prerequisites.sh --json --require-tasks --include-tasks)",
+      "Bash(python -m pytest tests/unit/test_collision.py::TestResolveX -v --tb=long)",
+      "Bash(python -c ' *)",
+      "Bash(timeout 5 python src/main.py)",
+      "Bash(timeout 3 python src/main.py)",
+      "Bash(bash .specify/extensions/git/scripts/bash/create-new-feature.sh --json --short-name \"pixel-style-visuals\" \"Draw a pixel-style appearance for each object and apply it.\")",
+      "Bash(git rev-parse *)",
+      "Bash(cat .gitignore)",
+      "Bash(python -m pytest tests/unit/test_animation.py tests/unit/test_sprite_generator.py -v)",
+      "Bash(python -m pytest tests/unit/test_sprite_generator.py -v)",
+      "Bash(python -m pytest tests/unit/ -v)",
+      "Bash(python -c \"from src.entities.player import Player; p = Player\\(0,0\\); print\\('Player created, sprite:', p.get_sprite\\(\\) is not None, 'size:', p.get_sprite\\(\\).get_size\\(\\)\\)\")",
+      "Bash(python -m pytest tests/unit/ -q)",
+      "Bash(python -c \"from src.sprites.environment_sprites import *; print\\('environment_sprites OK'\\)\")",
+      "Bash(python -c \"from src.sprites.hud_sprites import *; print\\('hud_sprites OK'\\)\")",
+      "Bash(python)",
+      "Bash(npm run *)",
+      "Bash(git commit *)",
+      "Bash(git * main)",
+      "Bash(* --version)",
+      "Bash(* --help *)",
+      "Bash(xxd \"D:/CC/!spec-mario-2/spec-mario/src/sprites/environment_sprites.py\")",
+      "Bash(python -m pytest tests/ -q)"
+    ],
+    "additionalDirectories": [
+      "d:\\d\\CC\\!spec-mario-2\\spec-mario\\specs\\001-super-mario-recreation"
+    ]
+  }
+}

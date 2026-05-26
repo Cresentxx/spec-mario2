@@ -1,0 +1,167 @@
+{
+  "id": "1-1",
+  "name": "World 1-1",
+  "theme": "overworld",
+  "width": 224,
+  "height": 15,
+  "time_limit": 400,
+  "background_color": [
+    92,
+    148,
+    252
+  ],
+  "music_track": "overworld",
+  "tile_map": [
+    "                                                                                                                                                                                                                                ",
+    "                                                                                                                                                                                                                                ",
+    "                                                                                                                                                                                                                                ",
+    "                                                                                                                                                                                                                                ",
+    "                                                                                                                                                                                                                                ",
+    "                                                                                                                                                                                                                                ",
+    "                                                                                                                                                                                                                                ",
+    "                                                                                                                                                                                                                                ",
+    "                                                                                                                                                                                                                                ",
+    "                    ?                                                                                                                                                                                                           ",
+    "                                                                                                                                                                                                                                ",
+    "          ???  B?B?B                                                                                                                                                                                                            ",
+    "                                                                                                                                                                                                                                ",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+  ],
+  "tile_legend": {
+    " ": "air",
+    "G": "ground",
+    "B": "brick",
+    "?": "question_block",
+    "U": "used_block",
+    "H": "hard_block",
+    "P": "pipe_top_left",
+    "p": "pipe_top_right",
+    "I": "pipe_body_left",
+    "i": "pipe_body_right",
+    "F": "flagpole",
+    "f": "flagpole_top"
+  },
+  "blocks": [
+    {
+      "x": 16,
+      "y": 9,
+      "content": "coin"
+    },
+    {
+      "x": 20,
+      "y": 9,
+      "content": "coin"
+    },
+    {
+      "x": 21,
+      "y": 9,
+      "content": "super_mushroom"
+    },
+    {
+      "x": 22,
+      "y": 9,
+      "content": "coin"
+    },
+    {
+      "x": 22,
+      "y": 5,
+      "content": "coin"
+    }
+  ],
+  "enemies": [
+    {
+      "type": "goomba",
+      "x": 22,
+      "y": 12
+    },
+    {
+      "type": "goomba",
+      "x": 40,
+      "y": 12
+    },
+    {
+      "type": "goomba",
+      "x": 51,
+      "y": 12
+    },
+    {
+      "type": "goomba",
+      "x": 52,
+      "y": 12
+    },
+    {
+      "type": "koopa_troopa",
+      "x": 107,
+      "y": 12
+    },
+    {
+      "type": "goomba",
+      "x": 114,
+      "y": 12
+    },
+    {
+      "type": "goomba",
+      "x": 124,
+      "y": 12
+    },
+    {
+      "type": "goomba",
+      "x": 125,
+      "y": 12
+    },
+    {
+      "type": "goomba",
+      "x": 128,
+      "y": 12
+    },
+    {
+      "type": "goomba",
+      "x": 129,
+      "y": 12
+    },
+    {
+      "type": "goomba",
+      "x": 174,
+      "y": 12
+    },
+    {
+      "type": "goomba",
+      "x": 175,
+      "y": 12
+    }
+  ],
+  "pipes": [
+    {
+      "x": 28,
+      "y": 11,
+      "height": 2,
+      "warp_to": null
+    },
+    {
+      "x": 38,
+      "y": 10,
+      "height": 3,
+      "warp_to": null
+    },
+    {
+      "x": 46,
+      "y": 9,
+      "height": 4,
+      "warp_to": null
+    },
+    {
+      "x": 57,
+      "y": 9,
+      "height": 4,
+      "warp_to": "1-2"
+    }
+  ],
+  "platforms": [],
+  "checkpoint_x": 80,
+  "flagpole_x": 198,
+  "player_spawn": {
+    "x": 3,
+    "y": 12
+  }
+}
