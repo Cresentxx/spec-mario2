@@ -15,6 +15,12 @@ from src.sprites.block_sprites import (
     PIPE_BODY_LEFT,
     PIPE_BODY_RIGHT,
 )
+from src.sprites.environment_sprites import (
+    FLAGPOLE_SEGMENT,
+    FLAGPOLE_TOP,
+    FLAG,
+    FLAG_BASE,
+)
 
 
 def create_tile_surfaces(theme: str = "overworld") -> dict[str, pygame.Surface]:
@@ -29,6 +35,8 @@ def create_tile_surfaces(theme: str = "overworld") -> dict[str, pygame.Surface]:
         "pipe_top_right": gen.create_frame(PIPE_TOP_RIGHT),
         "pipe_body_left": gen.create_frame(PIPE_BODY_LEFT),
         "pipe_body_right": gen.create_frame(PIPE_BODY_RIGHT),
+        "flagpole": gen.create_frame(FLAGPOLE_SEGMENT),
+        "flagpole_top": gen.create_frame(FLAGPOLE_TOP),
     }
     if theme == "underground":
         _apply_tint(surfaces, tint=(0, 0, 40))

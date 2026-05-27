@@ -2,31 +2,31 @@
   "id": "1-3",
   "name": "World 1-3",
   "theme": "treetop",
-  "width": 224,
+  "width": 80,
   "height": 15,
-  "time_limit": 300,
+  "time_limit": 200,
   "background_color": [
-    92,
-    148,
+    104,
+    200,
     252
   ],
   "music_track": "overworld",
   "tile_map": [
-    "                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                ",
-    "                                                                                HHHH                                                                                                                                            ",
-    "                                                                                                                                                                                                                                ",
-    "                    HHHH                                    HHHH                                    HHHH                                                        HHHH                                                            ",
-    "                                                                                                                                                                                                                                ",
-    "                                                                                                                                  HHHH                                                                                          ",
-    "                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                ",
-    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+    "                                                                                ",
+    "                                                                                ",
+    "                                                                                ",
+    "                                                                                ",
+    "                                                      f                         ",
+    "                                                      F                         ",
+    "                                                      F                         ",
+    "                                                      F                         ",
+    "                                                      F                         ",
+    "      HHHH B?B             HHHH    ?           H?H    F                         ",
+    "                                          Pp          F                         ",
+    "                                  Pp      Ii BB       F                         ",
+    "                                  Ii      Ii          F                         ",
+    "GGGGGGGGGGGGGGGGGGG      GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG                      ",
+    "GGGGGGGGGGGGGGGGGGG      GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG                      "
   ],
   "tile_legend": {
     " ": "air",
@@ -42,54 +42,73 @@
     "F": "flagpole",
     "f": "flagpole_top"
   },
-  "blocks": [],
+  "blocks": [
+    {
+      "x": 12,
+      "y": 9,
+      "content": "super_mushroom"
+    },
+    {
+      "x": 35,
+      "y": 9,
+      "content": "coin"
+    },
+    {
+      "x": 48,
+      "y": 9,
+      "content": "coin"
+    }
+  ],
   "enemies": [
     {
       "type": "goomba",
-      "x": 25,
+      "x": 28,
       "y": 12
     },
     {
       "type": "koopa_troopa",
-      "x": 90,
+      "x": 46,
       "y": 12
+    },
+    {
+      "type": "koopa_troopa",
+      "x": 50,
+      "y": 12
+    },
+    {
+      "type": "piranha_plant",
+      "x": 34,
+      "y": 11
     }
   ],
-  "pipes": [],
+  "pipes": [
+    {
+      "x": 34,
+      "y": 11,
+      "height": 2,
+      "warp_to": null
+    },
+    {
+      "x": 42,
+      "y": 10,
+      "height": 3,
+      "warp_to": "1-1"
+    }
+  ],
   "platforms": [
     {
-      "x": 40,
-      "y": 8,
+      "x": 20,
+      "y": 10,
       "path": "horizontal",
       "range": [
-        640,
-        800
+        304,
+        400
       ],
       "speed": 0.5
-    },
-    {
-      "x": 110,
-      "y": 7,
-      "path": "horizontal",
-      "range": [
-        1760,
-        2000
-      ],
-      "speed": 0.5
-    },
-    {
-      "x": 140,
-      "y": 6,
-      "path": "vertical",
-      "range": [
-        96,
-        160
-      ],
-      "speed": 0.3
     }
   ],
-  "checkpoint_x": 80,
-  "flagpole_x": 200,
+  "checkpoint_x": 40,
+  "flagpole_x": 54,
   "player_spawn": {
     "x": 3,
     "y": 12

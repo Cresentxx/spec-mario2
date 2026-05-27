@@ -33,18 +33,26 @@ class HUD:
 
         y = 2
 
-        surface.blit(self._text_mario, (24, y))
-        self._draw_number(surface, score, 6, 24, y + 10)
+        # MARIO + score (left)
+        surface.blit(self._text_mario, (16, y))
+        self._draw_number(surface, score, 6, 16, y + 10)
 
-        surface.blit(self._coin_frames[self._coin_index], (96, y + 10))
-        surface.blit(self._text_x, (104, y + 10))
-        self._draw_number(surface, coins, 2, 112, y + 10)
+        # Coin icon + x + coin count
+        surface.blit(self._coin_frames[self._coin_index], (72, y + 10))
+        surface.blit(self._text_x, (80, y + 10))
+        self._draw_number(surface, coins, 2, 88, y + 10)
 
-        surface.blit(self._text_world, (144, y))
-        self._draw_world_text(surface, world, 152, y + 10)
+        # WORLD + world number (center-right)
+        surface.blit(self._text_world, (128, y))
+        self._draw_world_text(surface, world, 136, y + 10)
 
-        surface.blit(self._text_time, (200, y))
-        self._draw_number(surface, timer, 3, 204, y + 10)
+        # x + lives (right of WORLD)
+        surface.blit(self._text_x, (168, y + 10))
+        self._draw_number(surface, lives, 2, 176, y + 10)
+
+        # TIME + timer (far right)
+        surface.blit(self._text_time, (208, y))
+        self._draw_number(surface, timer, 3, 212, y + 10)
 
     def _draw_number(self, surface: pygame.Surface, value: int, digits: int, x: int, y: int) -> None:
         text = f"{value:0{digits}d}"

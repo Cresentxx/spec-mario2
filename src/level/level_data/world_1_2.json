@@ -2,9 +2,9 @@
   "id": "1-2",
   "name": "World 1-2",
   "theme": "underground",
-  "width": 224,
+  "width": 80,
   "height": 15,
-  "time_limit": 400,
+  "time_limit": 200,
   "background_color": [
     0,
     0,
@@ -12,21 +12,21 @@
   ],
   "music_track": "underground",
   "tile_map": [
-    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-    "                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                ",
-    "                    BBBBBB                                                                                                                                                                                                      ",
-    "                                                                                                                                                                                                                                ",
-    "                                   BB                                                                                                                                                                                           ",
-    "                                                                                                                                                                                                                                ",
-    "                                                  BBB                                                                                                                                                                           ",
-    "                                                                                                                                                                                                                                ",
-    "                                                                                                                                                                                                                                ",
-    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG                      ",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG                      ",
+    "                                                                                ",
+    "                                                                                ",
+    "                                                      f                         ",
+    "                                                      F                         ",
+    "          BB??BB                 ?                    F                         ",
+    "                                                      F                         ",
+    "                              HHH                     F                         ",
+    "                                                      F                         ",
+    "                              HHH         Pp          F                         ",
+    "        Pp            Pp                  Ii B?B?     F                         ",
+    "        Ii            Ii                  Ii          F                         ",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG   GGGGGGGGGGGGGGGGGGGGGGGGGGGGG                      ",
+    "GGGGGGGGGGGGGGGGGGGGGGGGGG   GGGGGGGGGGGGGGGGGGGGGGGGGGGGG                      "
   ],
   "tile_legend": {
     " ": "air",
@@ -44,56 +44,76 @@
   },
   "blocks": [
     {
-      "x": 22,
+      "x": 12,
       "y": 6,
       "content": "coin"
     },
     {
-      "x": 23,
+      "x": 13,
       "y": 6,
-      "content": "super_mushroom"
+      "content": "fire_flower"
+    },
+    {
+      "x": 33,
+      "y": 6,
+      "content": "1up"
+    },
+    {
+      "x": 46,
+      "y": 11,
+      "content": "coin"
+    },
+    {
+      "x": 48,
+      "y": 11,
+      "content": "coin"
     }
   ],
   "enemies": [
     {
       "type": "goomba",
-      "x": 30,
+      "x": 18,
       "y": 12
     },
     {
       "type": "goomba",
-      "x": 55,
+      "x": 38,
       "y": 12
     },
     {
       "type": "koopa_troopa",
-      "x": 70,
+      "x": 36,
       "y": 12
+    },
+    {
+      "type": "piranha_plant",
+      "x": 22,
+      "y": 11
     }
   ],
   "pipes": [
     {
-      "x": 10,
+      "x": 8,
       "y": 11,
       "height": 2,
       "warp_to": null
     },
     {
-      "x": 80,
+      "x": 22,
       "y": 11,
       "height": 2,
       "warp_to": null
     },
     {
-      "x": 200,
-      "y": 11,
-      "height": 2,
+      "x": 42,
+      "y": 10,
+      "height": 3,
       "warp_to": "1-3"
     }
   ],
   "platforms": [],
-  "checkpoint_x": 50,
-  "flagpole_x": 210,
+  "checkpoint_x": 40,
+  "flagpole_x": 54,
   "player_spawn": {
     "x": 3,
     "y": 12

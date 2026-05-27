@@ -202,11 +202,8 @@ class PiranhaPlant:
     def rect(self) -> tuple[float, float, float, float]:
         return (self.x, self.y, self.WIDTH, self.HEIGHT)
 
-    def update(self, mario_on_pipe: bool = False, dt: float = 1/60) -> None:
+    def update(self, tile_map: list[str] = None, tile_legend: dict[str, str] = None, dt: float = 1/60) -> None:
         self.animator.update(dt)
-
-        if mario_on_pipe and self.state == PiranhaState.HIDDEN:
-            return
 
         self.timer += 1
         if self.state == PiranhaState.HIDDEN:
@@ -243,3 +240,6 @@ class PiranhaPlant:
         if self.state == PiranhaState.HIDDEN:
             return None
         return self.animator.get_current_frame()
+
+    def stomp(self) -> None:
+        self.active = False

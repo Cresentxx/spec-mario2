@@ -28,7 +28,13 @@
       "Bash(* --version)",
       "Bash(* --help *)",
       "Bash(xxd \"D:/CC/!spec-mario-2/spec-mario/src/sprites/environment_sprites.py\")",
-      "Bash(python -m pytest tests/ -q)"
+      "Bash(python -m pytest tests/ -q)",
+      "Bash(python -c \"from src.main import Game; print\\('Import OK'\\)\")",
+      "Bash(bash .specify/extensions/git/scripts/bash/create-new-feature.sh --json --short-name \"compact-levels-flagpoles\" \"Reconstruct all levels to reflect all game features with flagpoles at end\")",
+      "Bash(python generate_levels.py)",
+      "Bash(timeout 8 python -m src.main)",
+      "Bash(timeout 5 python -m src.main)",
+      "Bash(timeout 3 python -m src.main)"
     ],
     "additionalDirectories": [
       "d:\\d\\CC\\!spec-mario-2\\spec-mario\\specs\\001-super-mario-recreation"

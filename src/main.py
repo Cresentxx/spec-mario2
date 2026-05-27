@@ -19,6 +19,7 @@ from src.game.game_state import GameState, GamePhase
 from src.game.hud import HUD
 from src.game.screens import ScreenManager
 from src.sprites.tile_factory import create_tile_surfaces
+from src.sprites.entity_factory import create_player_animator
 from src.physics.constants import TILE_SIZE, PHYSICS_STEP
 
 WINDOW_WIDTH = 768
@@ -68,6 +69,13 @@ class Game:
             self.player.vx = 0
             self.player.vy = 0
             self.player.grounded = False
+            self.player.flagpole_sliding = False
+            self.player.alive = True
+            self.player.power_state = PowerState.SMALL
+            self.player.invincible = False
+            self.player.invincible_timer = 0
+            self.player.animator = create_player_animator(PowerState.SMALL)
+            self.player._last_power_state = PowerState.SMALL
 
         self.enemies = []
         for e in data.get("enemies", []):
@@ -168,22 +176,6 @@ class Game:
         self._check_pipe_entry(data if 'data' in dir() else None)
         self._check_flagpole()
 
-    @staticmethod
-    def _get_theme(level_id: str) -> str:
-        if "1-2" in level_id or "underground" in level_id:
-            return "underground"
-        if "1-3" in level_id or "treetop" in level_id:
-            return "treetop"
-        return "overworld"
-
-    @staticmethod
-    def _get_bg_color(theme: str) -> tuple[int, int, int]:
-        if theme == "underground":
-            return (0, 0, 40)
-        if theme == "treetop":
-            return (104, 200, 252)
-        return (104, 136, 252)
-
         self.timer_accumulator += PHYSICS_STEP
         if self.timer_accumulator >= 1.0:
             self.timer_accumulator -= 1.0
@@ -200,26 +192,48 @@ class Game:
 
         self.camera.follow(self.player.x)
 
+    @staticmethod
+    def _get_theme(level_id: str) -> str:
+        if "1-2" in level_id or "underground" in level_id:
+            return "underground"
+        if "1-3" in level_id or "treetop" in level_id:
+            return "treetop"
+        return "overworld"
+
+    @staticmethod
+    def _get_bg_color(theme: str) -> tuple[int, int, int]:
+        if theme == "underground":
+            return (0, 0, 40)
+        if theme == "treetop":
+            return (104, 200, 252)
+        return (104, 136, 252)
+
     def _check_enemy_collisions(self) -> None:
         if not self.player or not self.player.alive:
             return
+        from src.entities.enemy import PiranhaPlant, PiranhaState, GoombaState
         pr = self.player.rect
         for enemy in self.enemies:
             if not enemy.active:
                 continue
-            if hasattr(enemy, "state"):
-                from src.entities.enemy import GoombaState
-                if hasattr(enemy, "state") and isinstance(enemy.state, GoombaState) and enemy.state == GoombaState.SQUISHED:
-                    continue
+            if isinstance(enemy, PiranhaPlant) and enemy.state == PiranhaState.HIDDEN:
+                continue
+            if hasattr(enemy, "state") and isinstance(enemy.state, GoombaState) and enemy.state == GoombaState.SQUISHED:
+                continue
             er = enemy.rect
             if (pr[0] < er[0] + er[2] and pr[0] + pr[2] > er[0] and
                     pr[1] < er[1] + er[3] and pr[1] + pr[3] > er[1]):
-                if self.player.vy > 0 and pr[1] + pr[3] - self.player.vy <= er[1] + 4:
-                    enemy.stomp()
-                    self.player.vy = -5.0
-                    self.game_state.add_score(100)
-                else:
+                if isinstance(enemy, PiranhaPlant):
                     self.player.take_damage()
+                else:
+                    prev_bottom = pr[1] + pr[3] - self.player.vy
+                    overlap_top = pr[1] + pr[3] - er[1]
+                    if self.player.vy > 0 and prev_bottom <= er[1] + overlap_top:
+                        enemy.stomp()
+                        self.player.vy = -5.0
+                        self.game_state.add_score(100)
+                    else:
+                        self.player.take_damage()
 
     def _check_block_collisions(self) -> None:
         if not self.player or not self.player.alive or not self.tile_map:
@@ -230,15 +244,15 @@ class Game:
             bx = block.tile_x * TILE_SIZE
             by = block.tile_y * TILE_SIZE
             if (px < bx + TILE_SIZE and px + pw > bx and
-                    player_top < by + TILE_SIZE and player_top + ph > by):
+                    player_top <= by + TILE_SIZE and player_top + ph > by):
                 if self.player.vy < 0 and player_top <= by + TILE_SIZE:
                     is_super = self.player.power_state in (PowerState.SUPER, PowerState.FIRE)
                     content = block.hit_from_below(is_super)
+                    self.player.vy = 0
                     if content:
                         self._spawn_item(content, block.tile_x, block.tile_y)
                         self.game_state.add_score(200)
                     if block.block_type == BlockType.QUESTION:
-                        tile_char = "?"
                         self.tile_map.set_tile_char(block.tile_x, block.tile_y, "U")
 
     def _spawn_item(self, content: ContentType, tx: int, ty: int) -> None:
@@ -418,6 +432,7 @@ def main():
 
         if game.game_state.game_phase == GamePhase.TITLE:
             if game.input.start_pressed:
+                game.player = None
                 game.load_level("1-1")
                 game.game_state.game_phase = GamePhase.PLAYING
         elif game.game_state.game_phase == GamePhase.GAME_OVER:
